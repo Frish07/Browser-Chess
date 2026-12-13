@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Шахматы",
+  "version": "1.0.0",
+  "description": "Шахматы против компьютера в панели инструментов Firefox.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "browser-chess@frish07.github.io",
+      "strict_min_version": "115.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "permissions": ["storage"],
+  "icons": {
+    "48": "icons/chess-48.png",
+    "96": "icons/chess-96.png"
+  },
+  "action": {
+    "default_title": "Шахматы",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/chess-16.png",
+      "32": "icons/chess-32.png"
+    }
+  }
+}

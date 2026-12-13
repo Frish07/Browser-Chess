@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Шахматы</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <img src="icons/chess-48.png" width="36" height="36" alt="">
+      <h1>Шахматы</h1>
+    </header>
+
+    <div class="game-status" id="status-bar">
+      <span class="turn-dot" id="turn-dot" aria-hidden="true"></span>
+      <span id="status" role="status">Загрузка партии…</span>
+      <span id="move-number"></span>
+    </div>
+    <div class="board" id="board" role="group" aria-label="Шахматная доска"></div>
+
+    <div class="settings">
+      <label>Ваша сторона
+        <select id="side">
+          <option value="1">Белые</option>
+          <option value="-1">Чёрные</option>
+        </select>
+      </label>
+      <label>Сложность
+        <select id="level">
+          <option value="easy">Лёгкий</option>
+          <option value="normal" selected>Нормальный</option>
+          <option value="hard">Сложный</option>
+          <option value="expert">Очень сложный</option>
+        </select>
+      </label>
+    </div>
+    <div class="actions">
+      <button id="restart" class="action primary" type="button">Новая партия</button>
+      <button id="flip" class="action" type="button" aria-pressed="false">Перевернуть доску</button>
+    </div>
+  </main>
+
+  <dialog id="promotion" aria-labelledby="promotion-title">
+    <h2 id="promotion-title">Превращение пешки</h2>
+    <div id="promotion-choices"></div>
+    <button id="cancel-promotion" class="action" type="button">Отмена</button>
+  </dialog>
+</body>
+</html>

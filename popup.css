@@ -1,0 +1,187 @@
+:root {
+  color-scheme: dark;
+  font: 13px/1.35 "Segoe UI", "DejaVu Sans", sans-serif;
+  background: #19211e;
+  color: #f2efe5;
+  --muted: #b6c2b9;
+  --gold: #efcf83;
+  --border: #46564d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  inline-size: 360px;
+}
+
+main { padding: 14px; }
+
+.masthead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block-end: 10px;
+}
+
+h1 {
+  font: 600 26px/1 Georgia, "Times New Roman", serif;
+  letter-spacing: .01em;
+  margin: 0;
+}
+
+.game-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 32px;
+  padding: 4px 1px 8px;
+}
+
+.turn-dot {
+  flex: 0 0 9px;
+  block-size: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.turn-dot.white { background: #f4eedf; }
+.turn-dot.black { background: #141d19; outline: 1px solid #aeb9af; }
+.game-status.thinking #status { color: var(--gold); }
+#status { font-weight: 600; }
+#move-number {
+  margin-inline-start: auto;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid #95a696;
+  border-radius: 6px;
+  background: #52725e;
+}
+
+button, select { font: inherit; }
+button { cursor: pointer; }
+.cell {
+  appearance: none;
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #52725e;
+  color: #fff3d4;
+  touch-action: manipulation;
+  user-select: none;
+}
+.cell.light { background: #e4d8b8; color: #304d3c; }
+.cell.last { background: #839757; color: #10251b; }
+.cell.light.last { background: #d3ce83; }
+.cell.selected { background: #ead389; color: #273f32; box-shadow: inset 0 0 0 2px #594921; }
+.cell.check { background: #b95e54; color: #211813; }
+.cell:hover { box-shadow: inset 0 0 0 2px #fff3d49c; }
+.cell:focus-visible { z-index: 1; outline: 2px solid #17231d; outline-offset: -2px; }
+
+.piece {
+  font: 34px/1 "Segoe UI Symbol", "DejaVu Sans", "Noto Sans Symbols 2", sans-serif;
+  color: #202b25;
+  -webkit-text-stroke: 1px #e0d9b8;
+  paint-order: stroke fill;
+  pointer-events: none;
+}
+.piece.white {
+  color: #fffae9;
+  -webkit-text-stroke: 2px #2b3a31;
+}
+
+.rank, .file {
+  position: absolute;
+  font-size: 9px;
+  line-height: 1;
+  font-weight: 750;
+  pointer-events: none;
+}
+.rank { inset: 3px auto auto 3px; }
+.file { inset: auto 3px 2px auto; }
+
+.cell.target::after {
+  content: "";
+  position: absolute;
+  width: 25%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #182a20a1;
+  pointer-events: none;
+}
+.cell.capture::after {
+  width: 86%;
+  background: transparent;
+  border: 3px solid #19271eb5;
+}
+
+.settings, .actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.settings { margin-block: 12px 10px; }
+.settings label {
+  min-inline-size: 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+select, .action {
+  min-block-size: 34px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #25322b;
+  color: #f2efe5;
+}
+select {
+  display: block;
+  margin-block-start: 4px;
+  width: 100%;
+  padding-inline: 8px 3px;
+  font-size: 13px;
+}
+.action {
+  padding: 5px 8px;
+  font-weight: 600;
+}
+.action:hover, select:hover { background: #304137; }
+.primary { background: #e9c976; border-color: #e9c976; color: #23261e; }
+.primary:hover { background: #f5da98; }
+.action[aria-pressed="true"] { border-color: #c8ae72; }
+.action:focus-visible, select:focus-visible, .promotion-piece:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+dialog {
+  padding: 16px;
+  border: 1px solid #627467;
+  border-radius: 8px;
+  background: #24312a;
+  color: inherit;
+}
+dialog::backdrop { background: #111a16bd; }
+dialog h2 { margin: 0 0 12px; font-size: 16px; }
+#promotion-choices { display: flex; gap: 6px; margin-block-end: 12px; }
+.promotion-piece {
+  inline-size: 46px;
+  block-size: 46px;
+  padding: 0;
+  background: #52725e;
+  border: 1px solid #95a696;
+  border-radius: 5px;
+}
+.promotion-piece:hover { background: #839757; }
+#cancel-promotion { width: 100%; }
